@@ -1,4 +1,4 @@
-// Kayzee XP window manager (core).
+// Yadender XP window manager (core).
 // A window = one DOM element placed in 3D by CSS3DRenderer (never re-parented, so iframes never reload)
 //          + a thick bevelled WebGL slab drawn in the front layer (with a hole where the DOM face is)
 //          + an invisible box in the world that casts the window's shadow onto the grass.
@@ -556,7 +556,7 @@ export function createWM(stage) {
     catch (e) {
       endBusy(0);
       console.warn(`[kayzee-xp] could not load ${id}:`, e);
-      showError(`Kayzee XP cannot find '${id}'. Make sure you typed the name correctly, and then try again.`, `apps/${id}.js could not be loaded.`);
+      showError(`Yadender XP cannot find '${id}'. Make sure you typed the name correctly, and then try again.`, `apps/${id}.js could not be loaded.`);
       return null;
     }
     if (def.single !== false) {

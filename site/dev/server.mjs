@@ -141,4 +141,4 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => console.log(`[dev] Kayzee XP on http://${HOST}:${PORT}  (admin: http://${HOST}:${PORT}/admin)`));
+server.listen(PORT, HOST, () => console.log(`[dev] Yadender XP on http://${HOST}:${PORT}  (admin: http://${HOST}:${PORT}/admin)`));

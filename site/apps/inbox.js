@@ -1,4 +1,4 @@
-// Inbox Zero: an original paddle-and-ball game for Kayzee XP with an office / comms theme.
+// Inbox Zero: an original paddle-and-ball game for Yadender XP with an office / comms theme.
 // The bricks are unread emails, the paddle is a little keyboard "Reply" bar and the ball is a
 // cursor-blue ball. All art is drawn procedurally here (no external assets), physics runs on a
 // fixed timestep so the game plays the same at any frame rate.
@@ -745,7 +745,7 @@ export default {
           c.className = 'ib-capico'; el.replaceWith(c);
         });
       } else if (a === 'about') {
-        dialog('About Inbox Zero', `<p><b>Inbox Zero</b> for Kayzee XP.</p><p>Original art and code. ${LEVELS.length} levels of unread mail.</p><p>Best score: <b>${Math.max(best, score)}</b></p>`);
+        dialog('About Inbox Zero', `<p><b>Inbox Zero</b> for Yadender XP.</p><p>Original art and code. ${LEVELS.length} levels of unread mail.</p><p>Best score: <b>${Math.max(best, score)}</b></p>`);
       }
     }
     function dialog(title, html) {
