@@ -229,7 +229,7 @@ export default {
       page.append(
         h('header', { class: 'br-home-head' },
           h('div', { class: 'br-home-mark', html: throbberSVG() }),
-          h('div', {}, h('h1', { text: 'Projects home' }), h('p', { text: 'Campaign, event and brand work by Yadender Singh. Pick a project to open it here.' }))));
+          h('div', {}, h('h1', { text: 'Projects home' }), h('p', { text: 'Software engineering, AI/NLP, and ML projects by Yadender Singh. Pick a project to open it here.' }))));
       const grid = h('div', { class: 'br-cards' });
       if (!loaded) grid.append(h('p', { class: 'br-muted', text: 'Loading projects...' }));
       else if (!list.length) grid.append(h('p', { class: 'br-muted', text: 'No projects are published yet. Check back soon.' }));

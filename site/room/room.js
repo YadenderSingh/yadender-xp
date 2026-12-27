@@ -452,14 +452,14 @@ const ACT = {
 ART.forEach((a, i) => { if (a.hot) ACT[a.hot] = { tip: a.t, run: () => openArt(i) }; });
 // easter eggs: small things around the room that answer back
 function getCv() {
-  const a = document.createElement('a'); a.href = '/room/Kshitiz_Mittal_CV.pdf'; a.download = 'Kshitiz_Mittal_CV.pdf'; a.target = '_blank'; a.rel = 'noopener';
+  const a = document.createElement('a'); a.href = '/room/Yadender_Singh_CV.pdf'; a.download = 'Yadender_Singh_CV.pdf'; a.target = '_blank'; a.rel = 'noopener';
   document.body.append(a); a.click(); a.remove(); seen('cv-download'); toast('CV.DOC saved to your downloads.');
 }
 let bearPokes = 0;
 Object.assign(ACT, {
   bear: { tip: 'Hello', run: () => toast(++bearPokes >= 5 ? 'Okay, okay. He likes you.' : 'He has sat through every draft.') },
   trophy: { tip: 'Trophy', run: () => toast('Awarded for most browser tabs open at once.') },
-  globe: { tip: 'Globe', run: () => toast('Arunachal Pradesh to Dundalk. Long commute.') },
+  globe: { tip: 'Globe', run: () => toast('Rajasthan to the cloud. Zero latency.') },
   robot: { tip: 'Robot', run: () => { beep(); toast('BEEP. Portfolio compiled. Zero errors.'); } },
   alarm: { tip: 'What time is it?', run: () => toast(`It is ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Good moment to send an interview invite.`) },
   mug: { tip: 'Mug', run: () => toast('Empty. A deadline must be close.') },
@@ -572,7 +572,7 @@ async function openLane() {
   body.textContent = '';
   body.append(el('h1', null, st.displayName || 'Yadender Singh'), el('p', 'role', st.role || ''), el('p', 'about', st.about || ''));
   const row = el('div', 'row');
-  const cv = el('a', 'go primary', 'Download CV (PDF)'); cv.href = st.resumePdfUrl || '/room/Kshitiz_Mittal_CV.pdf'; cv.download = 'Kshitiz_Mittal_CV.pdf'; cv.target = '_blank'; cv.rel = 'noopener';
+  const cv = el('a', 'go primary', 'Download CV (PDF)'); cv.href = st.resumePdfUrl || '/room/Yadender_Singh_CV.pdf'; cv.download = 'Yadender_Singh_CV.pdf'; cv.target = '_blank'; cv.rel = 'noopener';
   cv.addEventListener('click', () => seen('cv-download'));
   row.append(cv);
   if (st.contactEmail) { const m = el('a', 'go', 'Email me'); m.href = 'mailto:' + st.contactEmail; row.append(m); }

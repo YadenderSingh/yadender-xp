@@ -88,6 +88,24 @@ const BADGES = {
     <rect x="3" y="4" width="26" height="17" rx="1" fill="url(#kxab3)" stroke="#5b616c"/><rect x="2" y="3" width="28" height="2.4" rx="1" fill="#8a919e"/>
     <rect x="7" y="13" width="3.4" height="5" fill="#2f9be0"/><rect x="12.4" y="10" width="3.4" height="8" fill="#3caa3c"/><rect x="17.8" y="7.4" width="3.4" height="10.6" fill="#f7c21e"/>
     <path d="M16 21v6M11 29l5-2.4 5 2.4" stroke="#5b616c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+  RBAC: `<svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="kxab4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7db8ff"/><stop offset="1" stop-color="#1f5fd0"/></linearGradient></defs>
+    <path d="M16 3L5 7.2v7.6c0 6.8 4.7 12.1 11 14.2 6.3-2.1 11-7.4 11-14.2V7.2L16 3z" fill="url(#kxab4)" stroke="#16449a" stroke-width="1.2"/>
+    <path d="M16 6.2L8.2 9.1v5.6c0 5 3.3 9.1 7.8 10.9 4.5-1.8 7.8-5.9 7.8-10.9V9.1L16 6.2z" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+    <rect x="12" y="14.5" width="8" height="6.5" rx="1.2" fill="#fff" stroke="#16449a"/>
+    <path d="M13.5 14.5V12.5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="16" cy="17.6" r="1.2" fill="#1f5fd0"/></svg>`,
+  NLP: `<svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="kxab5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86d66d"/><stop offset="1" stop-color="#2e8b24"/></linearGradient></defs>
+    <path d="M5 7.5A3.5 3.5 0 0 1 8.5 4h15A3.5 3.5 0 0 1 27 7.5v10a3.5 3.5 0 0 1-3.5 3.5H15l-5.5 5v-5H8.5A3.5 3.5 0 0 1 5 17.5z" fill="url(#kxab5)" stroke="#1f6318" stroke-width="1.2"/>
+    <path d="M9.5 10h13M9.5 14h9.5M9.5 17.5h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
+  ML: `<svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="kxab6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6c8ff"/><stop offset="1" stop-color="#2457c9"/></linearGradient></defs>
+    <path d="M8 9l8 7-8 7M16 16l8-7M16 16l8 7M8 9v14M24 9v14" stroke="#6d7a8f" stroke-width="1.6" fill="none"/>
+    <circle cx="8" cy="9" r="3.4" fill="url(#kxab6)" stroke="#16449a"/><circle cx="8" cy="23" r="3.4" fill="url(#kxab6)" stroke="#16449a"/>
+    <circle cx="16" cy="16" r="4" fill="#f7c21e" stroke="#a87008"/><circle cx="24" cy="9" r="3.4" fill="#3caa3c" stroke="#1f6318"/><circle cx="24" cy="23" r="3.4" fill="#3caa3c" stroke="#1f6318"/></svg>`,
+  Leadership: `<svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="kxab7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe169"/><stop offset="1" stop-color="#d88f0b"/></linearGradient></defs>
+    <path d="M9 6h14v7.5a7 7 0 0 1-14 0z" fill="url(#kxab7)" stroke="#8c5a06" stroke-width="1.2"/>
+    <path d="M9 8H5.5a3 3 0 0 0 3.5 4.8M23 8h3.5A3 3 0 0 1 23 12.8" fill="none" stroke="#a87008" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M16 20.5V24M11.5 27h9l-1-3h-7z" fill="url(#kxab7)" stroke="#8c5a06" stroke-width="1.1"/>
+    <path d="M16 9l1 2.2 2.4.2-1.8 1.6.5 2.3-2.1-1.2-2.1 1.2.5-2.3-1.8-1.6 2.4-.2z" fill="#fff"/></svg>`,
 };
 
 export default {
@@ -107,7 +125,9 @@ export default {
     const bioEl = h('p', { class: 'ab-bio', text: resume.summary });
 
     const cards = resume.highlights.map((hl) => h('article', { class: 'ab-card' },
-      h('span', { class: 'ab-badge', html: BADGES[hl.key] || '' }),
+      BADGES[hl.key]
+        ? h('span', { class: 'ab-badge', html: BADGES[hl.key] })
+        : h('span', { class: 'ab-badge', style: { font: 'bold 9.5px Tahoma, Verdana, sans-serif', color: '#173f8f' }, text: String(hl.key || hl.title || '').slice(0, 4) }),
       h('div', { class: 'ab-card-text' }, h('h3', { text: hl.title }), h('p', { text: hl.text }))));
 
     const chips = resume.chips.map((c) => h('li', { class: 'ab-chip', text: c }));

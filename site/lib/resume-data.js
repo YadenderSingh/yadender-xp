@@ -1,167 +1,118 @@
-// Structured résumé data for Kayzee XP (the on-screen CV and the About Me window).
-// Kept in step with the master CV (~/skill/cv/Kshitiz_Mittal_CV.tex). Only facts Kshitiz has given or published.
-// Deliberately excluded: phone number, any visa / immigration information.
+// Structured résumé data for Yadender XP (the on-screen CV and the About Me window).
 // Email and LinkedIn are NOT stored here: apps read them from ctx.site settings
 // (contactEmail, linkedin) so the admin panel stays the single source for contact details.
 
 export const resume = {
-  name: 'Kshitiz Mittal',
-  nickname: 'Kayzee',
-  tagline: 'PR & Communications | Content & Social Media | Brand Storytelling',
-  location: 'Dundalk, Co. Louth, Ireland',
+  name: 'Yadender Singh',
+  nickname: 'Yadender',
+  tagline: 'Software Engineer | Java, Python, SQL & Linux',
+  location: 'Rajasthan, India',
 
   summary:
-    "PR and content graduate (BA Hons Digital Marketing and Public Relations, DkIT) and full-time Vice President for " +
-    "Student Engagement at DkIT Students' Union, representing 7,000 students. Sold 1,000 Freshers' Week tickets across " +
-    'four venues and raised student engagement 22% since July 2026. Plans the campaign, writes the copy, then shoots, ' +
-    'edits and colour grades the video.',
+    'Software Engineer (B.E. Computer Science, 2025) proficient in Java, Python, SQL, and Linux environments with ' +
+    'practical experience in application development, database design, automated workflows, and cloud/DevOps solution ' +
+    'scoping. Skilled in code review, debugging, master data management, and building scalable, maintainable software ' +
+    'components aligned with agile lifecycle management and operational reliability standards.',
 
-  // the numbers a reader should leave with (a strip under the summary)
   stats: [
-    { n: '7,000', l: 'students represented' },
-    { n: '1,000', l: "Freshers' Week tickets sold" },
-    { n: '+22%', l: 'student engagement since July 2026' },
-    { n: '600', l: 'Christmas party tickets on day one' },
+    { n: '2025', l: 'B.E. Computer Science Graduate' },
+    { n: '300+', l: 'Master Data Records Managed' },
+    { n: '90%', l: 'NLP Resolution Accuracy' },
+    { n: 'Top 10', l: 'Tech-O-Pedia 2023 Finalist' },
   ],
 
   experience: [
     {
-      title: 'Vice President for Student Engagement',
-      org: "DkIT Students' Union",
-      location: 'Dundalk, Ireland',
-      dates: 'Jul 2026 - Present',
-      note: 'Full-time. Previously International Officer (part-time), Sep 2025 - Jun 2026.',
+      title: 'Business Development Manager & Executive - Technical Solutions',
+      org: 'Medro Hi-Tech',
+      location: 'India',
+      dates: '2025 – Present',
       bullets: [
-        'Lead student engagement for 7,000 students as DkIT moves towards university status; engagement is up 22% since July 2026.',
-        "Ran Freshers' Week across four venues on four dates and sold 1,000 tickets, from week passes to single-event tickets.",
-        'Sold 600 tickets on the first day of sales for the Christmas party and organised the DkIT Christmas Market with 30 vendors.',
-        'Planned and ran Destress, the pre-exam stress campaign, and No Means No, a consent campaign on sexual health and gender-based violence.',
-        "Shot and edited videos for DkIT Pastoral Care, the Health Unit and the mental health service, and produce the Students' Union's social content.",
-        "Sit on the institute's governing body and represent DkIT at AMLÉ, the national students' union.",
-      ],
-    },
-    {
-      title: 'Marketing and Student Incubation Intern',
-      org: 'Regional Development Centre, DkIT',
-      location: 'Dundalk, Ireland',
-      dates: 'Jan 2025 - Aug 2025',
-      note: 'Eight-month third-year placement.',
-      bullets: [
-        "Helped organise DkIT's student incubation programme and launched its marketing, interviewing 25+ student applicants.",
-        'Worked with five student businesses through a 12-week incubation phase and brought the teams to Cork; two went on to place in the national top seven.',
-      ],
-    },
-    {
-      title: 'Student Researcher',
-      org: 'N-TUTORR',
-      location: 'Dundalk, Ireland',
-      dates: 'Jun 2024 - Dec 2024',
-      bullets: [
-        'Researched the digital transformation of teaching and learning through surveys and case studies, and presented the findings to a national panel in Dublin.',
+        'Collaborated with engineering teams to evaluate new technologies and scope scalable cloud migration, DevOps pipeline, and AI infrastructure deliverables aligned with client TCO targets.',
+        'Automated operational reporting and data workflows using Microsoft Power Platform (Power BI, Power Apps, Power Automate) and advanced Excel analytics.',
+        'Translated complex stakeholder and operational requirements into structured technical specifications, balancing delivery velocity, system robustness, and incident/change management expectations.',
       ],
     },
   ],
 
-  ventures: [
-    {
-      title: 'Former Co-Founder',
-      org: 'Sharpz Studio',
-      location: 'Crossmaglen and Dundalk',
-      dates: 'Jan 2025 - Oct 2026',
-      bullets: [
-        'Doubled bookings across two barbershops and raised the repeat-customer rate.',
-        "Positioned the brand around men's mental health and ran community events to build its local profile.",
-        "Shot and edited the studio's photo and video content, and hired outside creators to scale its social output.",
-      ],
-    },
-    {
-      title: 'Former Co-Founder',
-      org: 'Canopy Coffee',
-      location: 'Newry, Northern Ireland',
-      dates: 'Jul 2026 - Oct 2026',
-      bullets: [
-        'Launched a roadside coffee trailer brand; average daily sales rose 48% from August to September 2026.',
-        'Pitched a Newry influencer agency and scoped a gifted collaboration with 5-10 local food and drink creators.',
-        "Automated daily sales reports from till data to the team's WhatsApp group, showing peak and dead hours.",
-      ],
-    },
-  ],
+  ventures: [],
 
   projects: [
     {
-      title: 'Ribbon Runway PR Campaign',
-      org: 'Breastcare by Alison',
-      location: 'Dundalk, Ireland',
-      dates: 'Mar 2024 - May 2024',
-      bullets: ['Wrote the press releases and promotional material, and planned ticket sales for the Ribbon Runway event.'],
+      title: 'University Management System & Master Data Portal',
+      org: 'Academic Project',
+      location: 'Chandigarh, India',
+      dates: 'Aug 2022',
+      bullets: [
+        'Built an RBAC portal managing 300+ master data records with zero unauthorized access issues.',
+        'Engineered normalized SQL schemas and JDBC layers for data integrity, validation, and reliable CRUD transactions.',
+        'Led a 3-member team through agile sprints, code reviews, debugging, and GitHub version control.',
+        'Stack: Java, Swing, SQL, JDBC, Git/GitHub.',
+      ],
     },
     {
-      title: 'SEO and Content',
-      org: 'Visit Things to Do',
-      location: 'Ireland',
-      dates: 'May 2024 - Nov 2024',
-      bullets: ['Moved the site from page three to page one of Google through on-page SEO and keyword work; produced drone footage and ran lead generation.'],
+      title: 'Automated NLP Query Resolution Engine (ChatBot)',
+      org: 'Academic Project',
+      location: 'Chandigarh, India',
+      dates: 'Feb 2023',
+      bullets: [
+        'Developed an NLP query-parsing engine achieving 90% resolution accuracy on structured FAQ datasets.',
+        'Executed functional testing, text preprocessing, and debugging to reduce misclassified intents.',
+        'Built a lightweight Tkinter interface for real-time query handling.',
+        'Stack: Python, NLTK, Tkinter.',
+      ],
     },
     {
-      title: 'Campaign Intern',
-      org: 'Muchgrange Farm',
-      location: 'Greenore, Co. Louth',
-      dates: 'Feb 2026 - May 2026',
-      bullets: ["Campaign content and photography for the farm's open day."],
-    },
-    {
-      title: 'Freelance Photographer and Videographer',
-      org: 'LéFotugrapher',
-      location: 'Ireland',
-      dates: '2013 - Present',
-      bullets: ['Event and brand shoots, including the JP Morgan x DkIT Business Society session, a Belfast barber conference, the DkIT 10K and Park Street Bistro.'],
+      title: 'Content-Based Recommendation Service',
+      org: 'Academic Project / Publication',
+      location: 'Chandigarh, India',
+      dates: 'Dec 2024',
+      bullets: [
+        'Built a recommendation pipeline using Pandas and cosine similarity scoring for real-time ranking outputs.',
+        'Deployed an interactive Streamlit web app to test metadata inputs and validate recommendation quality.',
+        'Published peer-reviewed research in IJSRET, Vol. 9, Issue 3 (May–June 2023).',
+        'Stack: Python, Pandas, Machine Learning, Streamlit.',
+      ],
     },
   ],
 
-  // older roles, one line each
   earlier: [
-    'Content Creator and Drone Pilot, Eco Energy Improvements (Feb 2023 - Oct 2023)',
-    'Marketing Communications Consultant, Mini India, Dublin (Feb 2023 - Oct 2023)',
+    'Linux Command Line – Coursera (System navigation, shell scripting, operational diagnostics)',
+    'Python for Data Science – XIE (Data pipelines, metadata analysis, automation)',
+    'MongoDB Basics (NoSQL document modeling, data querying)',
+    'C++ & SQL Fundamentals (Core algorithms, relational database querying)',
+    'Top 10 Finalist (out of 60+ teams): Tech-O-Pedia 2023 Innovation Showcase (May 2023)',
+    'Technical Event Coordination: Managed logistics and live issue resolution for 100+ participants at CU TechFest 2023',
   ],
 
   education: [
     {
-      title: 'BA (Hons) Digital Marketing and Public Relations',
-      org: 'Dundalk Institute of Technology (DkIT)',
-      location: 'Dundalk, Ireland',
-      dates: 'Sep 2022 - Oct 2026',
-      note: 'Second Class Honours (69%) at Level 8; First Class Honours (77%) at Level 7.',
-    },
-    {
-      title: 'Senior Secondary Certificate (CBSE Class XII)',
-      org: 'Kendriya Vidyalaya Dirang',
-      location: 'Arunachal Pradesh, India',
-      dates: 'May 2021',
+      title: 'Bachelor of Engineering in Computer Science and Engineering',
+      org: 'Chandigarh University',
+      location: 'Chandigarh, India',
+      dates: 'Aug 2021 – Jun 2025',
+      note: 'Relevant Coursework: DBMS, DSA, Software Engineering, OOP, Data Analytics, Statistics & Optimization.',
     },
   ],
 
   skills: [
-    { label: 'PR and campaigns', items: ['press releases', 'media relations', 'campaign planning', 'event PR and ticketed events', 'influencer outreach', 'stakeholder engagement'] },
-    { label: 'Content and video', items: ['short-form video (Reels, TikTok)', 'filming and editing', 'colour grading in DaVinci Resolve', 'photography', 'drone filming', 'poster and carousel design'] },
-    { label: 'Digital and social', items: ['Meta Ads Manager', 'LinkedIn Ads', 'on-page SEO', 'Google Analytics', 'Google Search Console', 'Google Business Profile', 'Mailchimp'] },
-    { label: 'AI and automation', items: ['prompt design', 'AI-assisted content workflows', 'automated reporting', 'web tools built with AI coding agents (this site included)'] },
-    { label: 'Tools and languages', items: ['DaVinci Resolve', 'Adobe Creative Suite', 'Procreate', 'Notion', 'English', 'Hindi'] },
+    { label: 'Languages', items: ['Java', 'Python', 'SQL', 'C++', 'JavaScript'] },
+    { label: 'Data & Databases', items: ['SQL', 'JDBC', 'MongoDB', 'Pandas', 'Master Data Management'] },
+    { label: 'Core Engineering', items: ['RBAC', 'Automated Workflows', 'Code Review', 'Debugging', 'Testing', 'Distributed Systems'] },
+    { label: 'Tools & Platforms', items: ['Git', 'GitHub', 'Linux CLI', 'VS Code', 'IntelliJ', 'Power Platform', 'Streamlit'] },
   ],
-  // kept for older callers
-  tools: ['DaVinci Resolve (colour grading)', 'Adobe Creative Suite', 'Meta Ads Manager', 'LinkedIn Ads', 'Google Analytics', 'Google Search Console', 'Mailchimp', 'Notion', 'Procreate'],
-  languages: ['English', 'Hindi'],
+  tools: ['Git', 'GitHub', 'Linux CLI', 'VS Code', 'IntelliJ', 'Power Platform', 'Streamlit', 'Power BI', 'Power Apps', 'Power Automate'],
+  languages: ['Java', 'Python', 'SQL', 'C++', 'JavaScript'],
   interests: [],
 
-  // Short, CV-backed highlight cards (About Me window)
   highlights: [
-    { key: 'su', title: "Vice President, DkIT Students' Union", text: "Leads engagement for 7,000 students. Sold 1,000 Freshers' Week tickets; engagement up 22% since July 2026." },
-    { key: 'canopy', title: 'Former co-founder, Canopy Coffee', text: 'Roadside coffee trailer in Newry. Average daily sales up 48% from August to September 2026.' },
-    { key: 'sharpz', title: 'Former co-founder, Sharpz Studio', text: 'Doubled bookings across two barbershops and grew the repeat-customer rate.' },
-    { key: 'research', title: 'Presented to a national panel', text: 'N-TUTORR student researcher on the digital transformation of teaching, presented in Dublin.' },
+    { key: 'RBAC', title: 'Master Data Portal', text: 'Managed 300+ master data records with RBAC and zero unauthorized access issues.' },
+    { key: 'NLP', title: '90% Accuracy', text: 'Built an NLP query-parsing engine with Tkinter interface and structured FAQ processing.' },
+    { key: 'ML', title: 'Published Research', text: 'Published peer-reviewed recommendation service architecture in IJSRET (Vol. 9, Issue 3).' },
+    { key: 'Leadership', title: 'Top 10 Finalist', text: 'Top 10 out of 60+ teams at Tech-O-Pedia 2023 and coordinated 100+ participant tech events.' },
   ],
 
-  // Chips for the About Me window (all from the CV skills section)
-  chips: ['Press releases', 'Media relations', 'Campaign planning', 'Event PR', 'Ticketed events', 'Influencer outreach', 'Short-form video', 'Video editing', 'Colour grading', 'Photography', 'Drone filming', 'On-page SEO', 'Paid social', 'DaVinci Resolve', 'Adobe Creative Suite', 'Meta Ads Manager'],
+  chips: ['Java', 'Python', 'SQL', 'C++', 'JavaScript', 'MongoDB', 'Linux', 'Git', 'Power Platform', 'Streamlit', 'RBAC', 'NLP', 'Agile'],
 };
 
 export default resume;

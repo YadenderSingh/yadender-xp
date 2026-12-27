@@ -32,8 +32,9 @@ export function createShell(stage, wm) {
         <div class="msg">
           <span class="bigicon"></span>
           <div class="msgtext">
-            <p class="lead">Hi, I'm Yadender — PR, content &amp; brand storytelling.<br>Want to see my résumé?</p>
-            <p class="role"><b>Yadender Singh</b> ("Yadender")<br>PR &amp; Communications · Content &amp; Social Media · Brand Storytelling</p>
+            <p class="lead">Hi, I'm Yadender — Software Engineer focused on Java, Python, SQL &amp; Linux.<br>Want to see my résumé?</p>
+            <p class="role"><b>Yadender Singh</b> ("Yadender")<br>Software Engineer · Application Development · Data &amp; Automation</p>
+            <p class="role welcome-about" style="font-size:11.5px;line-height:1.45;max-width:440px" hidden></p>
           </div>
         </div>
         <div class="row">
@@ -57,7 +58,24 @@ export function createShell(stage, wm) {
       addEventListener('pointermove', unhover);
       btnR.addEventListener('click', () => ctx.openApp('resume'));
       root.querySelector('#btn-projects').addEventListener('click', () => ctx.openApp('projects'));
-      return { unmount() { removeEventListener('pointermove', unhover); } };
+      let alive = true;
+      const leadEl = root.querySelector('.lead');
+      const roleEl = root.querySelector('.role');
+      const aboutEl = root.querySelector('.welcome-about');
+      ctx.site.then((site) => {
+        if (!alive) return;
+        const s = (site && site.settings) || {};
+        const name = s.displayName || 'Yadender Singh';
+        const nick = s.nickname || 'Yadender';
+        const role = s.role || 'Software Engineer | Java, Python, SQL & Linux';
+        const about = s.about || '';
+        const subtitle = 'Software Engineer · Application Development · Data & Automation';
+        ctx.setTitle(`Welcome to ${nick} XP`);
+        leadEl.innerHTML = `Hi, I'm ${esc(nick)} — ${esc(role)}.<br>Want to see my résumé?`;
+        roleEl.innerHTML = `<b>${esc(name)}</b> ("${esc(nick)}")<br>${esc(subtitle)}`;
+        if (about) { aboutEl.textContent = about; aboutEl.hidden = false; }
+      }).catch(() => {});
+      return { unmount() { alive = false; removeEventListener('pointermove', unhover); } };
     },
   });
 
@@ -453,7 +471,7 @@ export function createShell(stage, wm) {
       parent.appendChild(b);
       return b;
     };
-    item(left, 'projects', 'My Projects', 'Campaigns, shoots and brands', true);
+    item(left, 'projects', 'My Projects', 'Java, Python, SQL & ML projects', true);
     item(left, 'resume', 'My Resume', 'Experience, skills, education', true);
     item(left, 'contact', 'Contact Me', 'Send me a message', true);
     item(left, 'music', 'My Music', 'What I play while I edit', true);
