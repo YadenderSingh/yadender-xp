@@ -14,7 +14,7 @@ const el = (tag, props = {}, ...kids) => {
   for (const kid of kids.flat()) if (kid != null) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   return n;
 };
-const FAKE_HOST = 'http://www.kayzee.xp/projects/';
+const FAKE_HOST = 'https://yadender-xp.vercel.app/projects/';
 
 // ------------------------------------------------------------------ sprites (from the site's voxel icon set)
 let SPR = null;
@@ -547,7 +547,7 @@ function liveOk({ status, data }, errEl) {
 
 // ------------------------------------------------------------------ recruiter links
 // The room (the page recruiters land on) lives on its own address in production.
-const LINK_ORIGIN = location.hostname === 'kayzee-xp.vercel.app' ? 'https://kayzee-room.vercel.app' : location.origin;
+const LINK_ORIGIN = location.hostname === 'yadender-xp.vercel.app' ? 'https://yadender-xp.vercel.app' : location.origin;
 const linkUrl = (slug) => `${LINK_ORIGIN}/hi/${slug}`;
 const NOTE_MAX = 26;
 const OPEN_FIXED = [['', 'Nothing, just the desktop'], ['resume', 'My Resume'], ['projects', 'My Projects'], ['contact', 'Contact Me'], ['about', 'About Me'], ['music', 'My Music'], ['guestbook', 'Guestbook']];

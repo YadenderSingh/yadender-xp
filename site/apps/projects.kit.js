@@ -384,7 +384,7 @@ export function detectType(p) {
   return 'page';
 }
 
-export function fakeUrl(id) { return id ? `http://www.kayzee.xp/projects/${id}` : 'http://www.kayzee.xp/'; }
+export function fakeUrl(id) { return id ? `https://yadender-xp.vercel.app/projects/${id}` : 'https://yadender-xp.vercel.app/'; }
 
 export function visibleProjects(site) {
   return ((site && site.projects) || []).filter((p) => p && p.visible !== false && p.id);

@@ -1,24 +1,23 @@
-# Kayzee XP — 3D portfolio desktop · Design
+# Yadender XP — 3D portfolio desktop · Design
 
-Date: 2026-11-19 · Owner: Kshitiz Mittal ("Kayzee") · Project folder: `~/skill/kayzee-xp`
+Date: 2026-11-19 · Owner: Yadender Singh ("Yadender") · Project folder: `~/yadender-xp`
 
 ## 1. Intent
 
 A personal portfolio site that behaves like a working Windows XP desktop, rebuilt as a
-real-time 3D world. It should feel like the reference render Kayzee shared
+real-time 3D world. It should feel like the reference render Yadender shared
 (`images/12.jpg` / `images/1.jpg` in the session): a sunny grassy hill under a deep blue
 sky with puffy clouds, chunky pixel-art icons extruded into 3D blocks floating above the
 grass, a thick XP dialog slab, a giant pixel cursor — everything casting soft shadows on
 the grass. XP's Luna design language (blue glossy title bars, beige #ECE9D8 bodies, green
 Start button, Tahoma type) stays recognisable; it is just *more 3D*.
 
-**Why:** Kayzee is job-hunting (PR & Communications, Content & Social Media roles in
-Ireland). The site is mainly for recruiters and hiring managers, partly for freelance
-clients. It has to make him memorable ("my Claude Code one-shotted my portfolio") **and**
-get a recruiter to his CV and work fast.
+**Why:** Yadender is showcasing his engineering portfolio (Software Engineer | Java, Python,
+SQL & Linux). The site is mainly for recruiters and hiring managers. It has to make him
+memorable **and** get a recruiter to his CV and work fast.
 
 **Success looks like:** a recruiter lands, is charmed within 3 seconds, and reaches the
-résumé or a project in ≤ 2 clicks; Kayzee can add a new Playbook project from his phone
+résumé or a project in ≤ 2 clicks; Yadender can add a new project from his phone
 in under a minute without touching code; it runs smoothly on a normal laptop and works
 on a phone.
 
@@ -29,7 +28,7 @@ Goals
 - Full XP-like shell: boot → login → desktop, Start menu, taskbar with window buttons,
   tray (volume, effects toggle, clock), draggable/minimisable/maximisable windows.
 - Portfolio apps: About Me, My Resume, My Projects, Contact Me, My Music.
-- Projects are **only embed links** (Playbook-hosted). No media is stored by this site.
+- Projects are **only embed links**. No media is stored by this site.
 - Password-protected admin page to add/edit/reorder/hide projects and a few settings.
 - Playable classic-genre games with original art.
 - Works on phones (simplified), fast enough that the boot screen hides loading.
@@ -52,15 +51,14 @@ Anti-goals (a failure even if it "works")
   copied icons, no recreations of Microsoft's specific games or apps by name or look.
   We recreate the *design language* (Luna-style chrome via CSS/3D) with original assets:
   original four-pane "flag" logo, procedural hill, synthesized UI sounds, original pixel
-  icons, original game art. App names are generic or Kayzee-branded ("Mines",
-  "Solitaire", "Pinball", "Kayzee Explorer", "Media Player", "Mail"), never
+  icons, original game art. App names are generic or Yadender-branded ("Mines",
+  "Solitaire", "Pinball", "Yadender Explorer", "Media Player", "Mail"), never
   "Internet Explorer", "Minesweeper", "Outlook Express", "Space Cadet". A small credits
   line says it's a fan homage, not affiliated with Microsoft. No Doom/abandonware.
-- **Embeds.** Playbook published pages (`https://www.playbook.com/s/kayzeem/<slug>`)
-  send no X-Frame-Options / frame-ancestors (checked 2026-11-19), so they iframe fine.
-  Everything inside an iframe is the third party's; we can't style or hide its cursor.
+- **Embeds.** Published pages send no X-Frame-Options / frame-ancestors, so they iframe
+  fine. Everything inside an iframe is the third party's; we can't style or hide its cursor.
 - **Fake address bar.** Project windows show a made-up URL like
-  `http://www.kayzee.xp/projects/canopy` (non-existent TLD, leads nowhere). The real
+  `https://yadender-xp.vercel.app/projects/<slug>`. The real
   embed URL is never shown in the UI (it is still visible in devtools; unavoidable).
   No "open in new tab" control.
 - **Spotify.** Use Spotify's official embed and its iFrame API (controller: `loadUri`,
@@ -73,13 +71,13 @@ Anti-goals (a failure even if it "works")
   2026-11-19. Optional upgrade path: Spotify Web API client-credentials if
   `SPOTIFY_CLIENT_ID/SECRET` env vars exist (gives per-track album art).
 - **Cost.** Vercel Hobby + free Vercel Blob for one small JSON file. Nothing else paid.
-- **Privacy.** No phone number or home address on the site. CV PDF only if Kayzee sets
+- **Privacy.** No phone number or home address on the site. CV PDF only if Yadender sets
   a URL for it. Embed list JSON stored private, served through our API.
 - **Attribution in git.** Plain commit messages, no Claude co-author trailers.
 
 ## 4. Approaches considered
 
-A. **Real 3D desktop (chosen by Kayzee).** One Three.js WebGL world (sky, hill, grass,
+A. **Real 3D desktop (chosen by Yadender).** One Three.js WebGL world (sky, hill, grass,
    clouds, voxel icons, 3D cursor) plus windows as real DOM placed *in the same 3D
    space* via Three's `CSS3DRenderer`, sharing one camera. Windows get physical
    thickness, perspective parallax, fly-in/out from their icon, and real shadows on the
@@ -87,9 +85,9 @@ A. **Real 3D desktop (chosen by Kayzee).** One Three.js WebGL world (sky, hill, 
    Trade-off: hardest to build; text can soften slightly while the camera moves.
 B. **3D world, flat windows.** Same world; windows as flat screen-space DOM with faked
    depth. Easier, always-crisp text, but windows don't live in the world — close to
-   existing XP clones. Rejected by Kayzee.
+   existing XP clones. Rejected by Yadender.
 C. **Everything in WebGL** (windows as textured meshes). Most 3D, but kills iframes, so
-   Playbook and Spotify embeds can't work. Ruled out.
+   external and Spotify embeds can't work. Ruled out.
 
 ## 5. The design (decided)
 
@@ -130,9 +128,9 @@ C. **Everything in WebGL** (windows as textured meshes). Most 3D, but kills ifra
 
 ### 5.2 Shell flow
 1. **Boot** (~2.5 s, click/any key skips): black screen, original 3D four-pane flag logo
-   (voxel, slowly turning, glossy), "Kayzee xp" wordmark, tagline, XP-style marching
+   (voxel, slowly turning, glossy), "Yadender xp" wordmark, tagline, XP-style marching
    progress bar. Doubles as the asset loader.
-2. **Login:** blue Luna welcome screen, 3D tile for "Kshitiz Mittal" with avatar and
+2. **Login:** blue Luna welcome screen, 3D tile for "Yadender Singh" with avatar and
    role line; click to log in → original startup chime → desktop fades/zooms in.
 3. **Desktop:** icons arranged in an XP-like left column (floating in 3D over the
    grass), Recycle Bin on the grass bottom-right, taskbar at the bottom. A Notepad
@@ -141,7 +139,7 @@ C. **Everything in WebGL** (windows as textured meshes). Most 3D, but kills ifra
 4. **Returning visitors** (localStorage) skip boot and go straight to login.
 5. **Deep links** skip boot + login and open straight to a window:
    `/?open=resume`, `/?open=projects`, `/?open=project:<slug>`, `/?open=contact`,
-   `/?open=music`. Kayzee can paste these into job applications.
+   `/?open=music`. Yadender can paste these into job applications.
 6. **Start menu → Log Off** returns to login; **Turn Off** shows an original
    "It's now safe to close this tab" shutdown screen.
 
@@ -161,22 +159,20 @@ C. **Everything in WebGL** (windows as textured meshes). Most 3D, but kills ifra
 ### 5.4 Apps
 
 **About Me** — XP-style window: avatar, name, role line
-("PR & Communications · Content & Social Media · Brand Storytelling"), short bio,
-highlight stats (VP DkIT Students' Union; co-founded Canopy Coffee (+48% avg daily sales
-in month two) and Sharpz Studio (doubled bookings); presented research to a national
-panel), skills chips, links (LinkedIn, Contact, Résumé). Content source: master CV
-`~/skill/cv/Kshitiz_Mittal_CV.tex`. Only CV-confirmed facts; no phone, no visa info.
+("Software Engineer · Java, Python, SQL & Linux"), short bio,
+highlight stats, skills chips, links (LinkedIn, Contact, Résumé). Content source:
+`site/lib/resume-data.js`. Only CV-confirmed facts; no phone, no visa info.
 
 **My Resume** — document-viewer window (toolbar: Zoom, Save/Download, Print, Contact
 Me), showing the CV rendered as a styled HTML page built from structured data (from the
-master CV, minus phone). "Save" downloads the PDF from the admin-set `resumePdfUrl`
-(e.g. hosted on Playbook); button hidden if unset.
+master CV, minus phone). "Save" downloads the PDF (`Yadender_Singh_CV.pdf`, or the
+admin-set `resumePdfUrl`).
 
 **My Projects** — Explorer-style window: blue left task pane (Project Tasks / Other
 Places / Details for the selected item), main pane with project tiles grouped by
 category, each tile showing the cover (or a generated voxel-folder thumbnail if none),
 title and year. Double-click/tap opens the project by type:
-- *Page* (Playbook published page or any web page) → **Kayzee Explorer** browser
+- *Page* (any web page) → **Yadender Explorer** browser
   window: back/forward/refresh/home buttons, fake address bar, throbber, status bar,
   iframe content. Home = an in-app "Projects home" page. Typing in the address bar
   and pressing Go shows an original "This page cannot be displayed" page.
@@ -184,7 +180,7 @@ title and year. Double-click/tap opens the project by type:
 - *Image* → picture-viewer window.
 Type is auto-detected from the link; admin can override.
 
-**Contact Me** — mail-compose window like image 5: To (fixed: Kayzee), From, Subject,
+**Contact Me** — mail-compose window like image 5: To (fixed: Yadender Singh), From, Subject,
 Message, Send, LinkedIn button. Send: if `RESEND_API_KEY` is configured, POST to
 `/api/contact` (honeypot field + basic rate limit) and show a sent balloon; otherwise
 open a prefilled `mailto:` to the admin-set contact email.
@@ -217,9 +213,9 @@ rectangle, ellipse, colour palette, clear, save as PNG. Original icons.
   hill scene. Original win animation: cards fly up into the 3D world and tumble onto
   the grass (not the classic bouncing cascade).
 - **Pinball** — 3D pinball table rendered in Three.js inside its window, original
-  table theme (e.g. "Bliss Hill" / PR-campaign themed targets), flippers, bumpers,
-  ramps, plunger, score, 3 balls. Keyboard (Z / / or ← →, Space plunger) and touch
-  (left/right screen halves). Same lighting language and voxel styling.
+  table theme, flippers, bumpers, ramps, plunger, score, 3 balls. Keyboard (Z / / or
+  ← →, Space plunger) and touch (left/right screen halves). Same lighting language and
+  voxel styling.
 
 ### 5.5 Tray, menus, extras
 - Tray: volume popover, effects (CRT) toggle, a network icon with a joke tooltip, clock.
@@ -255,10 +251,7 @@ rectangle, ellipse, colour palette, clear, save as PNG. Original icons.
 - **API routes:** `/api/site` (public read, strips nothing sensitive because nothing
   sensitive is stored), `/api/admin/login|logout|site` (auth required for writes),
   `/api/spotify/playlist`, `/api/contact` (optional Resend).
-- **Seed data:** the 4 currently published Playbook pages:
-  JP Morgan x DkIT Business Society (`/s/kayzeem/jp-morgan-business-society`),
-  betmaster portfolio (`/s/kayzeem/betmaster-portfolio`),
-  Ajay and Gunjan (`/s/kayzeem/ajay-and-gunjan`), Canopy (`/s/kayzeem/canopy`).
+- **Seed data:** configured in `site/data/site.json`.
 
 ### 5.8 Phone / tablet
 - Same 3D world at lower cost (lower DPR, fewer grass blades, no DOF).
@@ -293,7 +286,7 @@ All in `docs/reference/` (originals from the 2026-11-19 session):
   `08-login-screen.png` (boot/login structure only — our logo/wordmark are original).
 - **Mood / feature reference only:** `02-paint-hill-mood.jpg`,
   `03-mitch-desktop-features.webp`, `09-start-menu-classic.jpg`,
-  `10-spotify-embed.png` (the playlist embed code Kayzee shared).
+  `10-spotify-embed.png` (the playlist embed code Yadender shared).
 - Playlist data snapshot: `docs/playlist-snapshot.json`.
 - Visual mockups rendered with the real tech (throwaway spike): `spike/v*/shot.png`.
 
@@ -306,9 +299,8 @@ All in `docs/reference/` (originals from the 2026-11-19 session):
   time-of-day presets, then Paint.
 - **Résumé content lives in code** as a structured data file generated from the master
   CV (not editable in admin). Admin holds only the PDF link. Updating = edit data file
-  + redeploy (or ask Claude).
-- **Seed projects** come from Kayzee's 4 published Playbook pages; later additions go
-  through admin. The live site cannot use Claude's Playbook connector.
+  + redeploy.
+- **Seed projects** live in `site/data/site.json`; later additions go through admin.
 
-## 9. Open questions for Kayzee
+## 9. Open questions for Yadender
 (filled in after the mockup review)
